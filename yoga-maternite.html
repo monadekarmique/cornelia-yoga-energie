@@ -41,6 +41,16 @@
   .eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--brass)}
   .hero h1{font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 .3rem}
   .hero .lead{color:var(--ink-soft);font-size:1.18rem}
+  /* En bref : l'essentiel visible dès l'arrivée, avant la photo */
+  .bref{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.3rem 0 1.2rem}
+  .bref li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:12px;padding:11px 14px;font-size:.95rem;line-height:1.4;color:var(--ink-soft)}
+  .bref strong{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--forest)}
+  @media(max-width:560px){
+    .hero{padding-top:28px}
+    .bref{grid-template-columns:1fr 1fr}
+    .bref li:first-child{grid-column:1/-1}
+    .hero .btn{width:100%;justify-content:center}
+  }
   .cover{max-width:760px;margin:26px auto;padding:0 22px}
   .cover img{width:100%;border-radius:16px;border:1px solid var(--line);max-height:440px;object-fit:cover;object-position:center 38%}
 
@@ -88,9 +98,18 @@
 </header>
 
 <div class="hero">
-  <p class="eyebrow">Les cours</p>
+  <p class="eyebrow">Préparation à la naissance</p>
   <h1>Yoga Maternité</h1>
   <p class="lead">Un accompagnement tout en douceur, pendant et après la grossesse — à Morat.</p>
+  <ul class="bref">
+    <li><strong>Mardi, 17h30 – 19h00</strong> Un cours de 90 minutes</li>
+    <li><strong>Morat</strong> Atelier Turmalin</li>
+    <li><strong>CHF 40–50</strong> la séance</li>
+  </ul>
+  <a class="btn btn--wa" id="haut-wa" href="#">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    Écrire à Cornelia sur WhatsApp
+  </a>
 </div>
 
 <div class="cover">
@@ -99,14 +118,14 @@
 
 <article>
   <p class="lead" style="font-style:italic;margin-bottom:1rem">Porter, enfanter, accueillir — un chemin pour traverser en conscience le passage qui te fait mère.</p>
-  <p>Le yoga maternité n'est pas une préparation de plus&nbsp;: c'est un chemin pour habiter pleinement le passage qui te fait mère. Inspiré du Yoga de l'Énergie, il invite à ralentir, respirer, retrouver confiance dans l'intelligence du corps — <em>sentir</em> plutôt que faire, accueillir l'intensité plutôt que la fuir.</p>
+  <p>Le yoga maternité est un chemin pour habiter pleinement le passage qui te fait mère. Inspiré du Yoga de l'Énergie, il invite à ralentir, respirer, retrouver confiance dans l'intelligence du corps — <em>sentir</em> plutôt que faire, accueillir l'intensité plutôt que la fuir.</p>
   <p>Cornelia, <strong>nurse diplômée</strong>, a d'abord veillé sur les tout premiers jours de la vie avant d'accompagner les femmes et les couples dans ce grand passage. De cette double expérience naît une présence rare&nbsp;: celle qui sait prendre soin — et sait aussi s'effacer, pour te rendre à ta propre paix intérieure et à votre harmonie, pour habiter pleinement ce passage.</p>
   <p>Un accompagnement doux, vécu en conscience — souplesse du corps, confiance du cœur.</p>
 
   <div style="display:flex;justify-content:center;margin:2rem 0 1.4rem">
     <img src="assets/vesica-piscis.svg" alt="Vesica piscis — la matrice, portail de naissance" style="width:150px;opacity:.9" />
   </div>
-  <p style="font-family:var(--serif);font-size:1.22rem;text-align:center;color:var(--forest)">Voulez-vous m'en dire un peu plus sur votre projet d'accueillir une nouvelle Âme en pleine conscience&nbsp;?</p>
+  <p style="font-family:var(--serif);font-size:1.22rem;text-align:center;color:var(--forest)">Veux-tu m'en dire un peu plus sur ton projet d'accueillir une nouvelle Âme en pleine conscience&nbsp;?</p>
   <div style="display:flex;justify-content:center;margin:1.2rem 0 .6rem">
     <a class="btn btn--wa" id="ressenti-wa" href="#">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -161,6 +180,7 @@
 <script>
   var WA = "41798298986";
   var waText = "Bonjour Cornelia,%0AJe vous contacte depuis la page Yoga Maternité de votre site.%0AJe souhaiterais des informations.";
+  document.getElementById('haut-wa').href = "https://wa.me/" + WA + "?text=" + waText;
   document.getElementById('cta-wa').href = "https://wa.me/" + WA + "?text=" + waText;
   document.getElementById('ressenti-wa').href = "https://wa.me/" + WA + "?text=" + waText;
   document.getElementById('y').textContent = new Date().getFullYear();
