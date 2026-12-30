@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cornelia-althaus-yoga-energie-lac-morat-avenches.svlbh.com/sitemap.xml

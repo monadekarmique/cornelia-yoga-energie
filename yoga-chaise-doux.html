@@ -92,6 +92,11 @@
   .ou{margin:16px 0 18px}
   .essentiel .btn{width:100%;justify-content:center}
   .tel{text-align:center;margin-top:10px}
+  .invite{background:#fff6dd;border:1px solid #f0dca6;border-radius:16px;padding:18px;margin-top:22px;text-align:center}
+  .invite[hidden]{display:none}
+  .invite strong{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.3;color:var(--forest);margin-bottom:4px}
+  .invite p{margin:0 0 14px}
+  .invite .btn--inv{background:#fff;color:var(--brass);border-color:var(--brass)}
   .tel a{font-weight:700;white-space:nowrap}
   .points{list-style:none;margin:0 0 1.15rem}
   .points li{padding-left:1.4em;position:relative;margin:.35rem 0}
@@ -133,6 +138,10 @@
   <p class="ou"><strong>Salle communale de Wallenried</strong>, Route des Bois 9 · Cours en français</p>
   <a class="btn btn--wa" href="https://wa.me/41798298986?text=Bonjour%20Cornelia%2C%0AJe%20vous%20contacte%20depuis%20la%20page%20Yoga%20sur%20chaise%20et%20yoga%20doux.%0AJe%20souhaiterais%20venir%20%C3%A0%20une%20s%C3%A9ance%20d%C3%A9couverte%20en%20janvier."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Écrire à Cornelia sur WhatsApp</a>
   <p class="tel">ou par téléphone : <a href="tel:+41798298986">079 829 89 86</a></p>
+  <div class="invite" id="invite" data-fin="2027-01-12T10:00:00+01:00">
+    <p><strong>Pour votre maman, votre papa, vos grands‑parents</strong>Envoyez l'invitation, et venez ensemble.</p>
+    <a class="btn btn--inv" href="https://wa.me/?text=J%27ai%20trouv%C3%A9%20quelque%20chose%20pour%20nous%20deux%20%F0%9F%92%9C%0A%0AYoga%20sur%20chaise%20avec%20Cornelia%20Althaus%2C%20s%C3%A9ance%20d%C3%A9couverte%20offerte.%0AMardi%2012%20janvier%2C%2010h00%20%E2%80%93%2011h15%0ASalle%20communale%20de%20Wallenried%2C%20Route%20des%20Bois%209%0A%0AOn%20y%20va%20ensemble%20%3F%0Ahttps%3A//svlbh.com/cornelia-chaise">Envoyer l'invitation</a>
+  </div>
 </div>
 
 <article>
@@ -177,6 +186,8 @@
 <script>
   // Une séance passée quitte la liste ; quand il n'en reste aucune, la phrase « prochaines dates » prend sa place.
   document.querySelectorAll('.dates li').forEach(function (l) { if (new Date(l.dataset.fin) < new Date()) l.remove(); });
+  // L'invitation nomme le 12 janvier : elle s'efface quand la séance commence.
+  var inv = document.getElementById('invite'); if (new Date(inv.dataset.fin) < new Date()) inv.hidden = true;
   if (!document.querySelector('.dates li')) document.getElementById('suite').hidden = false;
   document.getElementById('y').textContent = new Date().getFullYear();
 </script>
